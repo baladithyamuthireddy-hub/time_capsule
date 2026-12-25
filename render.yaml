@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: time-capsule-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: NASA_API_KEY
+        sync: false
+      - key: WIKIMEDIA_USER_AGENT
+        value: TimeCapsuleApp/1.3 (https://github.com/time-capsule; contact@timecapsule.local)
+      - key: EXTERNAL_API_TIMEOUT_MS
+        value: "8000"
+      - key: CACHE_TTL_HISTORICAL_MS
+        value: "86400000"
+      - key: CACHE_TTL_RECENT_MS
+        value: "900000"
